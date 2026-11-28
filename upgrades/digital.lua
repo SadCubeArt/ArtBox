@@ -15,5 +15,10 @@ SMODS.Enhancement({
     
     calculate = function(self, card, context)
 
+    end,
+
+    draw = function(self, card, layer)
+      card.children.center:draw_shader('hologram', nil, card.ARGS.send_to_shader)
+      --if card.children.front then card.children.front:draw_shader('hologram', nil, card.ARGS.send_to_shader) end
     end
 })
