@@ -807,14 +807,21 @@ return {
             m_artb_clay = {
                 name = 'Clay Card',
                 text = { {
-                    "{C:mult}+#1#{} permanent Mult when drawn",
+                    "Permanently gains",
+                    "{C:mult}+#1#{} Mult when drawn",
 
                 }, {
-                    "first time this card is held in hand",
-                    "when score {C:attention}catches fire{} loses abilities",
-                    "and {C:attention}doubles{} permanent Mult",
+                    "If score {C:attention}catches fire{}",
+                    "while held in hand,",
+                    "permanent {C:mult}Mult{} is {C:attention}doubled",
+                    "and ability to gain is {C:red}lost{}"
                 } }
             },
+
+            m_artb_clay_fired = {
+                name = 'Clay Card',
+                text = { }
+            }
         },
         Voucher = {
             v_artb_booster_stack = {

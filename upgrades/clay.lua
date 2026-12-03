@@ -24,6 +24,11 @@ SMODS.Enhancement({
   },
 
   loc_vars = function(self, info_queue, card)
+    if card.ability.extra.fired then
+      return {
+        key = self.key .. '_fired'
+      }
+    end
     return {
       vars = {
         card.ability.extra.mult,
@@ -73,4 +78,15 @@ SMODS.Enhancement({
       }
     end
   end,
+
+  set_sprites = function(self, card, front)
+    G.E_MANAGER:add_event(Event({
+      func = function()
+        if card.ability.extra.fired then
+          card:set_sprite_state("fired")
+        end
+        return true;
+      end
+    }))
+  end
 })
