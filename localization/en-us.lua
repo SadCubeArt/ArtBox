@@ -83,10 +83,9 @@ return {
             j_artb_bat = {
                 name = 'Baseball Bat',
                 text = {
-                    "Each {C:attention}round{} first time",
-                    "you play a {C:attention}hand{} that",
-                    "has only one card,",
-                    "destroy it",
+                    "If {C:attention}first hand{} of round",
+                    "has only {C:attention}1{} card,",
+                    "{C:red}destroy{} it",
                 }
             },
 
@@ -222,9 +221,9 @@ return {
                 name = 'Clownfish',
                 text = {
                     "{X:mult,C:white}X#2#{} Mult",
-                    "when round ends",
-                    "{C:red}Dies{} if no cards",
-                    "were {C:money}sold{} this round",
+                    "{C:red}Dies{} at end of round",
+                    "if no cards were",
+                    "{C:money}sold{} this round",
                     "{C:inactive}(Currently: {V:1}#1#{C:inactive})"
                 }
             },
@@ -272,7 +271,7 @@ return {
                 {
                     "Sell this Joker",
                     "to give its {C:attention}sell value{}",
-                    "to a Joker to the right"
+                    "to a {C:attention}Joker{} to the right"
                 } }
             },
 
@@ -298,11 +297,11 @@ return {
                 text = { {
                     "When {C:attention}Blind{} is selected,",
                     "steals {C:attention}sell value{} of",
-                    "the Joker to the right"
+                    "the {C:attention}Joker{} to the right"
                 },
                 {
                     "Gives Mult equal to three",
-                    "times this Jokers {C:attention}sell value{}",
+                    "times this Joker's {C:attention}sell value{}",
                     "{C:inactive}(Currently: {C:mult}+#1#{} {C:inactive}Mult)"
                 } }
             },
@@ -356,8 +355,8 @@ return {
             j_artb_recursion = {
                 name = 'Recursion',
                 text = {
-                    "Creates an {C:attention}Recursive Tag{}",
-                    "when {C:attention}Boss Blind{} is defeated"
+                    "Creates a {C:attention}Recursive Tag{}",
+                    "when a {C:attention}Boss Blind{} is defeated"
                 }
             },
 
@@ -404,8 +403,8 @@ return {
                 name = 'Funguy',
                 text = {
                     "When a playing card is {C:red}destroyed{},",
-                    "{C:attention}#1#{} playing cards in hand gain",
-                    "the destroyed card's",
+                    "{C:attention}#1#{} playing cards held in hand",
+                    "gain the destroyed card's",
                     "{C:attention}bonus{} {C:chips}Chips{} and {C:mult}Mult"
                 }
             },
@@ -414,9 +413,9 @@ return {
                 name = 'Slime Joker',
                 text = {
                     "If {C:attention}first hand{} of round",
-                    "has only {C:attention}1{} card, it's destroyed,",
-                    "and {C:attention}#1#{} copies of it with rank",
-                    "lowered by 1 are added to the {C:attention}deck{} "
+                    "has only {C:attention}1{} card, destroy it",
+                    "and create {C:attention}#1#{} copies of it with rank",
+                    "lowered by {C:attention}1{} are added to the {C:attention}deck{} "
                 }
             },
 
@@ -428,7 +427,7 @@ return {
                 },
                 {
                     "At end of round after {C:money}selling{},",
-                    "another {C:attention}Rho Spear{} is created",
+                    "this {C:attention}Rho Spear{} is recreated",
                     "{C:inactive}(Must have room){}"
                 } }
             },
@@ -492,8 +491,8 @@ return {
             j_artb_ten = {
                 name = 'Joker 10',
                 text = {
-                    '{C:attention}first time{} each non-face',
-                    'rank is scored in an ante',
+                    'The {C:attention}first time{} each non-face',
+                    'rank is scored in an Ante',
                     'it gives {C:mult}+#1#{} Mult',
                 }
             },
@@ -582,7 +581,7 @@ return {
                 name = "Creative Tag",
                 text = {
                     "Gives a free",
-                    "Mega Arts & Crafts Pack"
+                    "{C:attention}Mega Arts & Crafts Pack"
                 }
             },
             tag_artb_recursive = {
@@ -645,7 +644,7 @@ return {
                     'Gives the total sell',
                     'value of all held consumables',
                     '{C:inactive}(max of {}{C:money}$30{}{C:inactive}){}',
-                    'and creates a {C:collectable}Collectable Joker{}',
+                    'and creates a {C:collectable}Joker Collectable{}',
                     '{C:inactive}(Currently: {}{C:money}$#2#{}{C:inactive}){}'
                 }
             },
@@ -797,10 +796,19 @@ return {
                 name = 'Marble Card',
                 text = {
                     "No rank or suit,",
-                    "after being played {C:attention}4{} times",
-                    "Gives {X:chips,C:white}X2{} Chips and is",
+                    "After being played {C:attention}4{} times,",
+                    "gives {X:chips,C:white}X2{} Chips and is",
                     "considered a {C:attention}face{} card",
                     "{C:inactive}(#2#/4){}"
+                }
+            },
+
+            m_artb_marble_finished = {
+                name = 'Marble Card',
+                text = {
+                    "No rank or suit,",
+                    "Gives {X:chips,C:white}X2{} Chips and is",
+                    "considered a {C:attention}face{} card",
                 }
             },
 
@@ -834,9 +842,9 @@ return {
             v_artb_booster_ritual = {
                 name = 'Booster Ritual',
                 text = {
-                    "Whenever you reroll,",
-                    "a random {C:attention}Booster Pack{}",
-                    "is added in the shop"
+                    "On {C:green}reroll{}, a random",
+                    "{C:attention}Booster Pack{} is added",
+                    "to the Shop"
                 },
             },
             v_artb_pen_holder = {
@@ -861,8 +869,7 @@ return {
             b_artb_handmade = {
                 name = "Handmade Deck",
                 text = {
-                    "Start run with the",
-                    "{C:attention,T:v_artb_pen_holder}#1#{} voucher",
+                    "Start run with {C:attention,T:v_artb_pen_holder}#1#{}",
                     "and a random {C:attention}enhancement{},",
                     "{C:attention}seal{} and {C:attention}edition{} {C:collectable}Collectable"
                 }
@@ -871,9 +878,9 @@ return {
             b_artb_box = {
                 name = "Box Deck",
                 text = {
-                    "Start run with the",
-                    "{C:attention,T:v_artb_booster_stack}#1#{} voucher",
-                    "and a {C:attention,T:c_artb_joker_collectable}#2#{},"
+                    "Start run with", 
+                    "{C:attention,T:v_artb_booster_stack}#1#{} and",
+                    "a {C:collectable,T:c_artb_joker_collectable}#2#{}"
                 }
             },
         },

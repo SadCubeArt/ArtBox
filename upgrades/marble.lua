@@ -40,6 +40,14 @@ SMODS.Enhancement({
   },
 
   loc_vars = function(self, info_queue, card)
+    if card.ability.extra.progress >= 4 then
+      return {
+        key = self.key .. '_finished',
+        vars = {
+          card.ability.x_chips
+        }
+      }
+    end
     return {
       vars = {
         card.ability.x_chips,
