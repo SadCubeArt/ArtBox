@@ -37,7 +37,7 @@ SMODS.Joker {
     end,
 
     in_pool = function(self, args)
-        if G.jokers and args and args.source ~= 'sho' then
+        if G.jokers and (not args or args.source ~= 'sho') then
             return #G.jokers.cards + 2 <= G.jokers.config.card_limit
         end
         return true
