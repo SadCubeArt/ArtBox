@@ -82,7 +82,7 @@ SMODS.Enhancement({
   set_sprites = function(self, card, front)
     G.E_MANAGER:add_event(Event({
       func = function()
-        if card.ability.extra.fired then
+        if card.ability.extra and card.ability.extra.fired then
           card:set_sprite_state("fired")
         end
         return true;

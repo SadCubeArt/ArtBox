@@ -66,7 +66,7 @@ SMODS.Enhancement({
   set_sprites = function(self, card, front)
     G.E_MANAGER:add_event(Event({
       func = function()
-        if card.ability.extra.progress then
+        if card.ability.extra and card.ability.extra.progress then
           card:set_sprite_state("progress" .. card.ability.extra.progress)
         end
         return true;
