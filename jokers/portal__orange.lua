@@ -18,15 +18,17 @@ SMODS.Joker {
     end,
 
     add_to_deck = function(self, card, from_debuff)
-        G.E_MANAGER:add_event(Event({
-            func = function()
-                local blue = SMODS.add_card({key = 'j_artb_portal_blue'})
-                if card.eternal then
-                    blue:set_eternal(true)
+        if not from_debuff then
+            G.E_MANAGER:add_event(Event({
+                func = function()
+                    local blue = SMODS.add_card({key = 'j_artb_portal_blue'})
+                    if card.eternal then
+                        blue:set_eternal(true)
+                    end
+                    return true;
                 end
-                return true;
-            end
-        }))
+            }))
+        end
     end,
 
     remove_from_deck = function(self, card, from_debuff)
